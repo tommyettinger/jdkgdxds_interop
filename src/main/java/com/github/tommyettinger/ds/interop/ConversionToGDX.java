@@ -16,6 +16,7 @@
 
 package com.github.tommyettinger.ds.interop;
 
+import com.badlogic.gdx.utils.IdentitySet;
 import com.badlogic.gdx.utils.IntFloatMap;
 import com.badlogic.gdx.utils.IntIntMap;
 import com.badlogic.gdx.utils.IntSet;
@@ -200,6 +201,21 @@ public class ConversionToGDX {
      */
     public static <T> OrderedSet<T> toOrderedSet(Collection<? extends T> from) {
         OrderedSet<T> set = new OrderedSet<>(from.size());
+        Iterator<? extends T> it = from.iterator();
+        while (it.hasNext()) {
+            set.add(it.next());
+        }
+        return set;
+    }
+
+    /**
+     * Can be used to convert from any JDK Collection, such as a jdkgdxds IdentitySet or ObjectList, or
+     * a JDK ArrayList, to a new libGDX {@link IdentitySet}, using only the unique items in {@code from}.
+     * @param from anything that implements the JDK Collection interface
+     * @return a new libGDX IdentitySet holding the unique items in {@code from}
+     */
+    public static <T> IdentitySet<T> toIdentitySet(Collection<? extends T> from) {
+        IdentitySet<T> set = new IdentitySet<>(from.size());
         Iterator<? extends T> it = from.iterator();
         while (it.hasNext()) {
             set.add(it.next());

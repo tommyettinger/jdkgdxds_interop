@@ -375,6 +375,21 @@ public class ConversionToJDK {
     }
 
     /**
+     * Can be used to convert from a libGDX {@link com.badlogic.gdx.utils.Array}
+     * to a new jdkgdxds {@link IdentitySet}. This will not necessarily maintain the order of the
+     * items in the Array.
+     * @param from a libGDX Array
+     * @return a new jdkgdxds IdentitySet holding the unique items in {@code from}
+     */
+    public static <T> IdentitySet<T> toIdentitySet(com.badlogic.gdx.utils.Array<T> from) {
+        IdentitySet<T> set = new IdentitySet<>(from.size);
+        for (T t : from) {
+            set.add(t);
+        }
+        return set;
+    }
+
+    /**
      * Can be used to convert from a libGDX {@link Queue}
      * to a new jdkgdxds {@link ObjectSet}. This will not necessarily maintain the order of the
      * items in the Queue.
@@ -390,6 +405,21 @@ public class ConversionToJDK {
     }
 
     /**
+     * Can be used to convert from a libGDX {@link Queue}
+     * to a new jdkgdxds {@link IdentitySet}. This will not necessarily maintain the order of the
+     * items in the Queue.
+     * @param from a libGDX Queue
+     * @return a new jdkgdxds IdentitySet holding the unique items in {@code from}
+     */
+    public static <T> IdentitySet<T> toIdentitySet(Queue<T> from) {
+        IdentitySet<T> set = new IdentitySet<>(from.size);
+        for (T t : from) {
+            set.add(t);
+        }
+        return set;
+    }
+
+    /**
      * Can be used to convert from a libGDX {@link com.badlogic.gdx.utils.ObjectSet}
      * to a new jdkgdxds {@link ObjectSet}.
      * @param from a libGDX ObjectSet or OrderedSet
@@ -397,6 +427,21 @@ public class ConversionToJDK {
      */
     public static <T> ObjectSet<T> toObjectSet(com.badlogic.gdx.utils.ObjectSet<T> from) {
         ObjectSet<T> set = new ObjectSet<>(from.size);
+        com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator<T> it = from.iterator();
+        while (it.hasNext) {
+            set.add(it.next());
+        }
+        return set;
+    }
+
+    /**
+     * Can be used to convert from a libGDX {@link com.badlogic.gdx.utils.IdentitySet}
+     * to a new jdkgdxds {@link IdentitySet}.
+     * @param from a libGDX IdentitySet or OrderedSet
+     * @return a new jdkgdxds IdentitySet holding the unique items in {@code from}
+     */
+    public static <T> IdentitySet<T> toIdentitySet(com.badlogic.gdx.utils.IdentitySet<T> from) {
+        IdentitySet<T> set = new IdentitySet<>(from.size);
         com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator<T> it = from.iterator();
         while (it.hasNext) {
             set.add(it.next());
@@ -420,6 +465,21 @@ public class ConversionToJDK {
     }
 
     /**
+     * Can be used to convert from a libGDX {@link com.badlogic.gdx.utils.Array}
+     * to a new jdkgdxds {@link IdentityOrderedSet}. This will maintain the order of the
+     * items in the Array.
+     * @param from a libGDX Array
+     * @return a new jdkgdxds IdentityOrderedSet holding the unique items in {@code from}
+     */
+    public static <T> IdentityOrderedSet<T> toIdentityOrderedSet(com.badlogic.gdx.utils.Array<T> from) {
+        IdentityOrderedSet<T> set = new IdentityOrderedSet<>(from.size);
+        for (T t : from) {
+            set.add(t);
+        }
+        return set;
+    }
+
+    /**
      * Can be used to convert from a libGDX {@link Queue}
      * to a new jdkgdxds {@link ObjectOrderedSet}. This will maintain the order of the
      * items in the Queue.
@@ -435,6 +495,21 @@ public class ConversionToJDK {
     }
 
     /**
+     * Can be used to convert from a libGDX {@link Queue}
+     * to a new jdkgdxds {@link IdentityOrderedSet}. This will maintain the order of the
+     * items in the Queue.
+     * @param from a libGDX Queue
+     * @return a new jdkgdxds IdentityOrderedSet holding the unique items in {@code from}
+     */
+    public static <T> IdentityOrderedSet<T> toIdentityOrderedSet(Queue<T> from) {
+        IdentityOrderedSet<T> set = new IdentityOrderedSet<>(from.size);
+        for (T t : from) {
+            set.add(t);
+        }
+        return set;
+    }
+
+    /**
      * Can be used to convert from a libGDX {@link com.badlogic.gdx.utils.ObjectSet} or
      * {@link com.badlogic.gdx.utils.OrderedSet} to a new jdkgdxds {@link ObjectOrderedSet}.
      * @param from a libGDX ObjectSet or OrderedSet
@@ -442,6 +517,21 @@ public class ConversionToJDK {
      */
     public static <T> ObjectOrderedSet<T> toObjectOrderedSet(com.badlogic.gdx.utils.ObjectSet<T> from) {
         ObjectOrderedSet<T> set = new ObjectOrderedSet<>(from.size);
+        com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator<T> it = from.iterator();
+        while (it.hasNext) {
+            set.add(it.next());
+        }
+        return set;
+    }
+
+    /**
+     * Can be used to convert from a libGDX {@link com.badlogic.gdx.utils.ObjectSet} or
+     * {@link com.badlogic.gdx.utils.OrderedSet} to a new jdkgdxds {@link IdentityOrderedSet}.
+     * @param from a libGDX ObjectSet or OrderedSet
+     * @return a new jdkgdxds IdentityOrderedSet holding the unique items in {@code from}
+     */
+    public static <T> IdentityOrderedSet<T> toIdentityOrderedSet(com.badlogic.gdx.utils.ObjectSet<T> from) {
+        IdentityOrderedSet<T> set = new IdentityOrderedSet<>(from.size);
         com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator<T> it = from.iterator();
         while (it.hasNext) {
             set.add(it.next());
@@ -977,6 +1067,39 @@ public class ConversionToJDK {
      * @return a new IdentityObjectOrderedMap holding all the key-value pairs in {@code from}
      */
     public static <K, V> IdentityObjectOrderedMap<K, V> toIdentityObjectOrderedMap(ObjectMap<K, V> from){
+        IdentityObjectOrderedMap<K, V> map = new IdentityObjectOrderedMap<>(from.size);
+        for(K k : from.keys()) {
+            map.put(k, from.get(k));
+        }
+        return map;
+    }
+
+    /**
+     * Can be used to convert from a libGDX ArrayMap to a new
+     * jdkgdxds {@link IdentityObjectMap}.
+     * @param from a libGDX ArrayMap
+     * @param <K> the type of keys; the same in {@code from} and the returned IdentityObjectMap
+     * @param <V> the type of values; the same in {@code from} and the returned IdentityObjectMap
+     * @return a new IdentityObjectMap holding all the key-value pairs in {@code from}
+     */
+    public static <K, V> IdentityObjectMap<K, V> toIdentityObjectMap(ArrayMap<K, V> from){
+        IdentityObjectMap<K, V> map = new IdentityObjectMap<>(from.size);
+        for(K k : from.keys()) {
+            map.put(k, from.get(k));
+        }
+        return map;
+    }
+
+    /**
+     * Can be used to convert from a libGDX ArrayMap to a new jdkgdxds
+     * {@link IdentityObjectOrderedMap}.
+     * This will maintain {@code from}'s order in the returned IdentityObjectOrderedMap.
+     * @param from a libGDX ArrayMap
+     * @param <K> the type of keys; the same in {@code from} and the returned IdentityObjectOrderedMap
+     * @param <V> the type of values; the same in {@code from} and the returned IdentityObjectOrderedMap
+     * @return a new IdentityObjectOrderedMap holding all the key-value pairs in {@code from}
+     */
+    public static <K, V> IdentityObjectOrderedMap<K, V> toIdentityObjectOrderedMap(ArrayMap<K, V> from){
         IdentityObjectOrderedMap<K, V> map = new IdentityObjectOrderedMap<>(from.size);
         for(K k : from.keys()) {
             map.put(k, from.get(k));
