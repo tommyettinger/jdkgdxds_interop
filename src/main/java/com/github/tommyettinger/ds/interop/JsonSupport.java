@@ -3092,6 +3092,29 @@ public final class JsonSupport {
     }
 
     /**
+     * Registers TriMixRandom with the given Json object, so TriMixRandom can be written to and read from JSON.
+     *
+     * @param json a libGDX Json object that will have a serializer registered
+     */
+    public static void registerTriMixRandom(Json json) {
+        if(json.getSerializer(TriMixRandom.class) != null) return;
+        if(ADD_CLASS_TAGS) json.addClassTag("TiMR", TriMixRandom.class);
+        json.setSerializer(TriMixRandom.class, new Json.Serializer<TriMixRandom>() {
+            @Override
+            public void write(Json json, TriMixRandom object, Class knownType) {
+                json.writeValue(object.stringSerialize(BASE));
+            }
+
+            @Override
+            public TriMixRandom read(Json json, JsonValue jsonData, Class type) {
+                TriMixRandom r = new TriMixRandom(1L, 1L, 1L);
+                r.stringDeserialize(jsonData.asString(), BASE);
+                return r;
+            }
+        });
+    }
+
+    /**
      * Registers Goblin3Random with the given Json object, so Goblin3Random can be written to and read from JSON.
      *
      * @param json a libGDX Json object that will have a serializer registered
@@ -4719,6 +4742,7 @@ public final class JsonSupport {
         registerTraceRandom(json);
         registerTricycleRandom(json);
         registerTrimRandom(json);
+        registerTriMixRandom(json);
         registerTupleQuasiRandom(json);
         registerVanDerCorputQuasiRandom(json);
         registerWhiskerRandom(json);
